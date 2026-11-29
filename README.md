@@ -1,0 +1,55 @@
+# Sistema de Reservas de Hotel - Arquitetura em Camadas com Docker e PostgreSQL
+
+Este projeto consiste em uma API backend para gestão de reservas de quartos de hotel desenvolvida em **Node.js** com **TypeScript**, estruturada como um **Monolito em Camadas** com Injeção de Dependência e Inversão de Dependência (DIP), executando em containers com **Docker** e **Docker Compose** com banco de dados **PostgreSQL** isolado, na disciplina de Arquitetura de Software ministrada por Maikon Bueno.
+
+## Como rodar
+
+1. **Abra o terminal do VS Code na raiz do projeto e suba o banco de dados PostgreSQL e a API com o Docker Compose**:
+   ```bash
+   docker compose up --build
+2. **Criar um quarto (POST /rooms)**:
+   ```bash
+   curl -X POST http://localhost:3000/rooms \
+     -H "Content-Type: application/json" \
+     -d '{
+       "number": "304",
+       "capacity": 2,
+       "dailyRate": 250
+     }'
+3. **Criar um hóspede (POST /guests)**:
+   ```bash
+   curl -X POST http://localhost:3000/guests \
+    -H "Content-Type: application/json" \
+    -d '{
+      "name": "Ricardo",
+      "document": "12345678900"
+     }'
+4. **Criar uma reserva (POST /reservations)**:
+   ```bash
+   curl -X POST http://localhost:3000/reservations \
+    -H "Content-Type: application/json" \
+    -d '{
+      "roomId": "<ID_DO_QUARTO>",
+      "guestId": "<ID_DO_HOSPEDE>",
+      "guestsCount": 2,
+      "checkIn": "2026-12-10T14:00:00.000Z",
+      "checkOut": "2026-12-12T12:00:00.000Z",
+      "paymentMethod": "DEBIT"
+     }'
+5. **Listar reservas (GET /reservations)**:
+   ```bash
+   curl http://localhost:3000/reservations
+6. **Para parar os containers mantendo os dados salvos no volume**:
+   ```bash
+   docker compose down
+
+## Estrutura
+
+```text
+src/
+├── domain/          # Entidades (Room, Guest, Reservation) e interfaces de repositório (DIP)
+├── application/     # Serviços com as regras de negócio do hotel
+├── infrastructure/  # Conexão com PostgreSQL e implementação concreta dos repositórios
+├── presentation/    # Controllers HTTP e definição das rotas
+└── server.ts        # Composição das dependências e inicialização do servidor
+```
