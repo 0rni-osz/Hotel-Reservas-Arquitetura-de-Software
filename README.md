@@ -2,45 +2,34 @@
 
 Este projeto consiste em uma API backend para gestão de reservas de quartos de hotel desenvolvida em **Node.js** com **TypeScript**, estruturada como um **Monolito em Camadas** com Injeção de Dependência e Inversão de Dependência (DIP), executando em containers com **Docker** e **Docker Compose** com banco de dados **PostgreSQL** isolado, na disciplina de Arquitetura de Software ministrada por Maikon Bueno.
 
-## Como rodar
+## Como rodar (Windows / PowerShell)
 
 1. **Abra o terminal do VS Code na raiz do projeto e suba o banco de dados PostgreSQL e a API com o Docker Compose**:
-   ```bash
+   ```powershell
    docker compose up --build
 2. **Criar um quarto (POST /rooms)**:
-   ```bash
-   curl -X POST http://localhost:3000/rooms \
-     -H "Content-Type: application/json" \
-     -d '{
-       "number": "304",
-       "capacity": 2,
-       "dailyRate": 250
-     }'
+   ```powershell
+   Invoke-RestMethod -Uri "http://localhost:3000/rooms" `
+     -Method Post `
+     -ContentType "application/json" `
+     -Body '{"number":"304","capacity":2,"dailyRate":250}'
 3. **Criar um hóspede (POST /guests)**:
-   ```bash
-   curl -X POST http://localhost:3000/guests \
-    -H "Content-Type: application/json" \
-    -d '{
-      "name": "Ricardo",
-      "document": "12345678900"
-     }'
+   ```powershell
+   Invoke-RestMethod -Uri "http://localhost:3000/guests" `
+     -Method Post `
+     -ContentType "application/json" `
+     -Body '{"name":"Ricardo","document":"12345678900"}'
 4. **Criar uma reserva (POST /reservations)**:
-   ```bash
-   curl -X POST http://localhost:3000/reservations \
-    -H "Content-Type: application/json" \
-    -d '{
-      "roomId": "<ID_DO_QUARTO>",
-      "guestId": "<ID_DO_HOSPEDE>",
-      "guestsCount": 2,
-      "checkIn": "2026-12-10T14:00:00.000Z",
-      "checkOut": "2026-12-12T12:00:00.000Z",
-      "paymentMethod": "DEBIT"
-     }'
+   ```powershell
+   Invoke-RestMethod -Uri "http://localhost:3000/reservations" `
+     -Method Post `
+     -ContentType "application/json" `
+     -Body '{"roomId":"<ID_DO_QUARTO>","guestId":"<ID_DO_HOSPEDE>","guestsCount":2,"checkIn":"2026-12-10T14:00:00.000Z","checkOut":"2026-12-12T12:00:00.000Z","paymentMethod":"DEBIT"}'
 5. **Listar reservas (GET /reservations)**:
-   ```bash
-   curl http://localhost:3000/reservations
+   ```powershell
+   Invoke-RestMethod -Uri "http://localhost:3000/reservations" -Method Get
 6. **Para parar os containers mantendo os dados salvos no volume**:
-   ```bash
+   ```powershell
    docker compose down
 
 ## Estrutura
