@@ -7,7 +7,7 @@ Este projeto consiste em uma API backend para gestão de reservas de quartos de 
 1. **Abra o terminal do VS Code na raiz do projeto e instale as dependências**:
    ```powershell
    npm install
-2. **Abra o terminal do VS Code na raiz do projeto e suba o banco de dados PostgreSQL e a API com o Docker Compose**:
+2. **Suba o banco de dados PostgreSQL e a API com o Docker Compose**:
    ```powershell
    docker compose up --build
 3. **Criar um quarto (POST /rooms)**:
