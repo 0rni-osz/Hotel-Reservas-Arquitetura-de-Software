@@ -4,31 +4,34 @@ Este projeto consiste em uma API backend para gestão de reservas de quartos de 
 
 ## Como rodar (Windows / PowerShell)
 
-1. **Abra o terminal do VS Code na raiz do projeto e suba o banco de dados PostgreSQL e a API com o Docker Compose**:
+1. **Abra o terminal do VS Code na raiz do projeto e instale as dependências**:
+   ```powershell
+   npm install
+2. **Abra o terminal do VS Code na raiz do projeto e suba o banco de dados PostgreSQL e a API com o Docker Compose**:
    ```powershell
    docker compose up --build
-2. **Criar um quarto (POST /rooms)**:
+3. **Criar um quarto (POST /rooms)**:
    ```powershell
    Invoke-RestMethod -Uri "http://localhost:3000/rooms" `
      -Method Post `
      -ContentType "application/json" `
      -Body '{"number":"304","capacity":2,"dailyRate":250}'
-3. **Criar um hóspede (POST /guests)**:
+4. **Criar um hóspede (POST /guests)**:
    ```powershell
    Invoke-RestMethod -Uri "http://localhost:3000/guests" `
      -Method Post `
      -ContentType "application/json" `
      -Body '{"name":"Ricardo","document":"12345678900"}'
-4. **Criar uma reserva (POST /reservations)**:
+5. **Criar uma reserva (POST /reservations)**:
    ```powershell
    Invoke-RestMethod -Uri "http://localhost:3000/reservations" `
      -Method Post `
      -ContentType "application/json" `
      -Body '{"roomId":"<ID_DO_QUARTO>","guestId":"<ID_DO_HOSPEDE>","guestsCount":2,"checkIn":"2026-12-10T14:00:00.000Z","checkOut":"2026-12-12T12:00:00.000Z","paymentMethod":"DEBIT"}'
-5. **Listar reservas (GET /reservations)**:
+6. **Listar reservas (GET /reservations)**:
    ```powershell
    Invoke-RestMethod -Uri "http://localhost:3000/reservations" -Method Get
-6. **Para parar os containers mantendo os dados salvos no volume**:
+7. **Para parar os containers mantendo os dados salvos no volume**:
    ```powershell
    docker compose down
 
